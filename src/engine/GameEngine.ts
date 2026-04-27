@@ -123,7 +123,7 @@ export function resolveTurnWith(
 
   for (const unitId of unitIds) {
     if (!current.units.find(u => u.id === unitId && u.hp > 0)) continue;
-    const action = strategy.decide(current, team);
+    const action = strategy.decide(current, team, unitId);
     if (action !== null) {
       current = applyAction(current, action);
     }
